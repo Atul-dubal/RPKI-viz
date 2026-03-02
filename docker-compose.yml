@@ -101,13 +101,13 @@ services:
       - rpki-backend
     
     environment:
-      - VITE_API_URL=http://localhost:8080
+      - VITE_API_URL=http://0.0.0.0:8080
     
     ports:
       - "3000:3000"  # Frontend web interface
     
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://0.0.0.0:3000"]
       interval: 30s
       timeout: 5s
       retries: 3
